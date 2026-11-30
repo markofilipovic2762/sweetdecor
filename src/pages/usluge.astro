@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const services = [
+  ["Svadbena dekoracija","Dekoracija ceremonije, ulaza, mladenačkog stola, gostinskih stolova i prostora za fotografisanje. Koncept usklađujemo sa vašim stilom, lokacijom i željenom atmosferom."],
+  ["Rođendani i tematske proslave","Personalizovane postavke za dečije i odrasle rođendane, od elegantnih i svedenih do razigranih tematskih dekoracija."],
+  ["Krštenja, veridbe i godišnjice","Nežni detalji, cvetni aranžmani i skladna scenografija za porodične i intimne proslave."],
+  ["Cvetni aranžmani i detalji","Centralni aranžmani, dekoracija stolova, pozadine, lukovi, natpisi i pažljivo odabrani dekorativni elementi."],
+  ["Kompletno uređenje prostora","Od idejnog rešenja i izbora palete boja do postavke na lokaciji i završne provere pred dolazak gostiju."]
+];
+---
+<BaseLayout title="Usluge | SweetDecor" description="Dekoracija svadbi, rođendana, krštenja, veridbi i posebnih događaja.">
+  <section class="page-hero" data-aos="fade-up"><div class="container"><span class="eyebrow">Šta radimo</span><h1>Detalji koji čine<br/><em style="color:var(--rose-dark)">celinu.</em></h1><p>Svaki događaj ima svoju energiju. Naš posao je da je pretočimo u prostor, boje, teksture i detalje.</p></div></section>
+  <section class="container service-list">
+    {services.map((s,i)=><article class="service-row" data-aos="fade-up" data-aos-delay={Math.min(i * 70, 280)}><div class="service-index">0{i+1}</div><h3>{s[0]}</h3><p>{s[1]}</p></article>)}
+  </section>
+  <section class="quote-band" data-aos="fade-up"><span class="eyebrow">Kako počinjemo?</span><blockquote>Jedan razgovor. Nekoliko inspiracija. I plan koji je samo Vaš.</blockquote><a class="btn" href="/kontakt">Zatražite ponudu <span>↗</span></a></section>
+</BaseLayout>

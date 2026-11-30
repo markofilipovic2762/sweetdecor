@@ -1,0 +1,161 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Fotografije dodajte u public/images/gallery/ i navedite ih u ovom nizu.
+const photos = [
+  { src: "/images/gallery/1.jpg", alt: "Romantična svadbena dekoracija", title: "Svadbena dekoracija" },
+  { src: "/images/gallery/svadbenisto.jpg", alt: "Dekoracija svadbenog stola", title: "Svečana trpeza" },
+  { src: "/images/gallery/cvetniaranzman.jpg", alt: "Cvetni aranžman", title: "Cvetni aranžmani" },
+  { src: "/images/gallery/4.jpg", alt: "Dekoracija rođendanske proslave", title: "Rođendanska dekoracija" },
+  { src: "/images/gallery/5.jpg", alt: "Dekoracija krštenja", title: "Posebni trenuci" },
+  { src: "/images/gallery/6.jpg", alt: "Dekoracija prostora za venčanje", title: "Dekoracija prostora" },
+  { src: "/images/gallery/7.jpg", alt: "Tematska dekoracija rođendana", title: "Tematske proslave" },
+  { src: "/images/gallery/8.jpg", alt: "Detalj cvetne dekoracije", title: "Pažljivo odabrani detalji" },
+  { src: "/images/gallery/9.jpg", alt: "Elegantna dekoracija svadbenog stola", title: "Elegantni ambijent" },
+    { src: "/images/gallery/10.jpg", alt: "", title: "" },
+    { src: "/images/gallery/11.jpg", alt: "", title: "" },
+    { src: "/images/gallery/12.jpg", alt: "", title: "" },
+    { src: "/images/gallery/13.jpg", alt: "", title: "" },
+    { src: "/images/gallery/14.jpg", alt: "", title: "" },
+    { src: "/images/gallery/15.jpg", alt: "", title: "" },
+    { src: "/images/gallery/16.jpg", alt: "", title: "" },
+];
+---
+<BaseLayout title="Galerija | SweetDecor" description="Pogledajte fotografije dekoracija svadbi, rođendana i posebnih događaja.">
+  <section class="page-hero" data-aos="fade-up">
+    <div class="container">
+      <span class="eyebrow">Mala doza inspiracije</span>
+      <h1>Svaka proslava<br/><em style="color:var(--rose-dark)">ima svoj potpis.</em></h1>
+      <p>Izaberite fotografiju i pogledajte svaki detalj. Pronađite inspiraciju za svoj poseban dan.</p>
+    </div>
+  </section>
+
+  <section class="container gallery-section">
+    <div class="gallery-toolbar">
+      <span class="gallery-count">{photos.length} fotografija</span>
+      <span class="gallery-hint">Kliknite na fotografiju za uvećani prikaz</span>
+    </div>
+    <div class="gallery-grid" id="gallery-grid" data-photos={JSON.stringify(photos)}>
+      {photos.map((photo, index) => (
+        <button class="gallery-item" type="button" data-index={index} data-aos="fade-up" data-aos-delay={(index % 3) * 90} aria-label={`Otvori fotografiju: ${photo.title}`}>
+          <img src={photo.src} alt={photo.alt} loading="lazy" />
+          <span class="gallery-overlay"><span>{photo.title}</span><span class="gallery-zoom" aria-hidden="true">↗</span></span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pregled fotografije">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Zatvori galeriju">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightbox-prev" type="button" aria-label="Prethodna fotografija">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-image" src="" alt="" />
+      <div class="lightbox-caption"><span id="lightbox-title"></span><span id="lightbox-counter"></span></div>
+    </div>
+    <button class="lightbox-arrow lightbox-next" id="lightbox-next" type="button" aria-label="Sledeća fotografija">›</button>
+  </div>
+
+  <section class="quote-band" data-aos="fade-up">
+    <span class="eyebrow">Sviđa Vam se neki stil?</span>
+    <blockquote>Pošaljite nam inspiraciju — zajedno ćemo je prilagoditi vašem prostoru.</blockquote>
+    <a class="btn" href="/kontakt">Ispričajte nam ideju <span>↗</span></a>
+  </section>
+</BaseLayout>
+
+<style>
+  .gallery-section { padding: 58px 0 100px; }
+  .gallery-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; }
+  .gallery-count { color:var(--ink); font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .gallery-hint { color:var(--muted); font-size:.78rem; }
+  .gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  .gallery-item { position:relative; display:block; width:100%; height:340px; padding:0; overflow:hidden; border:0; background:#e9e1d7; cursor:zoom-in; text-align:left; }
+  .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform .55s cubic-bezier(.2,.7,.2,1); }
+  .gallery-item:hover img { transform:scale(1.055); }
+  .gallery-overlay { position:absolute; inset:auto 0 0; display:flex; align-items:center; justify-content:space-between; padding:34px 20px 18px; color:white; font-family:var(--serif); font-size:1.1rem; background:linear-gradient(transparent,rgba(20,18,15,.65)); opacity:0; transition:opacity .25s ease; }
+  .gallery-item:hover .gallery-overlay,.gallery-item:focus-visible .gallery-overlay { opacity:1; }
+  .gallery-zoom { display:grid; place-items:center; width:34px; height:34px; border:1px solid #ffffffa8; border-radius:50%; font:1rem var(--sans); }
+  .gallery-item:focus-visible { outline:3px solid var(--rose-dark); outline-offset:3px; }
+  .lightbox { position:fixed; z-index:1000; inset:0; display:flex; align-items:center; justify-content:center; padding:70px 90px 45px; background:rgba(17,16,15,.96); opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease; }
+  .lightbox.is-open { opacity:1; visibility:visible; }
+  .lightbox-content { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; min-height:0; }
+  .lightbox-content img { display:block; max-width:100%; max-height:calc(100% - 55px); width:auto; height:auto; object-fit:contain; box-shadow:0 18px 70px #0008; }
+  .lightbox-caption { display:flex; justify-content:space-between; gap:20px; width:min(100%,1000px); padding-top:17px; color:#f7f1e9; font-size:.78rem; letter-spacing:.04em; }
+  .lightbox-caption span:last-child { color:#bcb4aa; }
+  .lightbox-close,.lightbox-arrow { position:absolute; display:grid; place-items:center; border:1px solid #ffffff50; border-radius:50%; color:white; background:#ffffff12; cursor:pointer; transition:background .2s,transform .2s; }
+  .lightbox-close:hover,.lightbox-arrow:hover { background:#ffffff30; transform:scale(1.06); }
+  .lightbox-close { top:25px; right:30px; width:46px; height:46px; font-size:2rem; line-height:1; }
+  .lightbox-arrow { top:50%; width:52px; height:52px; font-size:2.5rem; line-height:1; transform:translateY(-50%); }
+  .lightbox-arrow:hover { transform:translateY(-50%) scale(1.06); }
+  .lightbox-prev { left:25px; }.lightbox-next { right:25px; }
+  body.lightbox-open { overflow:hidden; }
+  @media(max-width:800px) {
+    .gallery-section { padding:40px 0 70px; }
+    .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .gallery-item { height:260px; }
+    .gallery-overlay { opacity:1; padding:28px 12px 12px; font-size:.9rem; }
+    .gallery-zoom { width:28px; height:28px; }
+    .lightbox { padding:65px 12px 30px; }
+    .lightbox-arrow { width:42px; height:42px; top:auto; bottom:13px; transform:none; }
+    .lightbox-arrow:hover { transform:scale(1.06); }
+    .lightbox-prev { left:calc(50% - 52px); }.lightbox-next { right:calc(50% - 52px); }
+    .lightbox-close { top:13px; right:14px; }
+    .lightbox-content img { max-height:calc(100% - 70px); }
+    .lightbox-caption { padding:12px 5px 0; font-size:.7rem; }
+  }
+  @media(max-width:430px) {
+    .gallery-item { height:210px; }
+    .gallery-hint { max-width:145px; text-align:right; line-height:1.5; }
+  }
+</style>
+
+<script>
+  const gallery = document.querySelector("#gallery-grid");
+  const photos = JSON.parse(gallery?.getAttribute("data-photos") || "[]");
+  const lightbox = document.querySelector("#lightbox");
+  const lightboxImage = document.querySelector("#lightbox-image");
+  const lightboxTitle = document.querySelector("#lightbox-title");
+  const lightboxCounter = document.querySelector("#lightbox-counter");
+  const closeButton = document.querySelector("#lightbox-close");
+  const prevButton = document.querySelector("#lightbox-prev");
+  const nextButton = document.querySelector("#lightbox-next");
+  let currentIndex = 0;
+  let previouslyFocused = null;
+
+  function showPhoto(index) {
+    currentIndex = (index + photos.length) % photos.length;
+    const photo = photos[currentIndex];
+    lightboxImage.src = photo.src;
+    lightboxImage.alt = photo.alt;
+    lightboxTitle.textContent = photo.title;
+    lightboxCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
+  }
+  function openLightbox(index) {
+    previouslyFocused = document.activeElement;
+    showPhoto(index);
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lightbox-open");
+    closeButton.focus();
+  }
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lightbox-open");
+    if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus();
+  }
+  gallery?.querySelectorAll(".gallery-item").forEach((button) => {
+    button.addEventListener("click", () => openLightbox(Number(button.dataset.index)));
+  });
+  closeButton?.addEventListener("click", closeLightbox);
+  prevButton?.addEventListener("click", () => showPhoto(currentIndex - 1));
+  nextButton?.addEventListener("click", () => showPhoto(currentIndex + 1));
+  lightbox?.addEventListener("click", (event) => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox?.classList.contains("is-open")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") showPhoto(currentIndex - 1);
+    if (event.key === "ArrowRight") showPhoto(currentIndex + 1);
+  });
+</script>

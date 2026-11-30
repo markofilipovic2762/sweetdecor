@@ -1,0 +1,39 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Kontakt | SweetDecor" description="Kontaktirajte nas za dekoraciju svadbe, rođendana ili posebnog događaja.">
+  <section class="page-hero" data-aos="fade-up"><div class="container"><span class="eyebrow">Prvi korak ka vašoj proslavi</span><h1>Recite nam šta<br/><em style="color:var(--rose-dark)">proslavljate.</em></h1><p>Pošaljite nekoliko osnovnih informacija. Javićemo Vam se da zajedno razradimo ideju i mogućnosti.</p></div></section>
+  <section class="container contact-layout">
+    <div class="contact-details" data-aos="fade-right">
+      <span class="eyebrow">Tu smo za vas</span><h2>Hajde da stvorimo nešto lepo.</h2>
+      <p>Za ponudu je korisno da znamo datum, lokaciju, vrstu proslave i okviran broj gostiju. Ako imate fotografije inspiracije, slobodno ih pripremite za razgovor.</p>
+      <div class="detail"><strong>Telefon</strong><a href="tel:+381600000000">+381 60 000 0000</a></div>
+      <div class="detail"><strong>E-mail</strong><a href="mailto:info@sweetdecor.rs">info@sweetdecor.rs</a></div>
+      <div class="detail"><strong>Instagram</strong><a href="https://instagram.com/sweetdecorsd" target="_blank" rel="noreferrer">@sweetdecorsd ↗</a></div>
+      <div class="detail"><strong>Radno vreme</strong><span>Pon – Pet · 09:00 – 17:00</span></div>
+    </div>
+    <form class="contact-form" id="contact-form" data-aos="fade-left" data-aos-delay="120">
+      <div class="field"><label for="name">Ime i prezime</label><input id="name" name="name" placeholder="Kako se zovete?" required/></div>
+      <div class="field"><label for="email">E-mail adresa</label><input id="email" name="email" type="email" placeholder="vas@email.com" required/></div>
+      <div class="field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" placeholder="+381 ..."/></div>
+      <div class="field"><label for="event">Vrsta događaja</label><select id="event" name="event"><option>Svadba</option><option>Rođendan</option><option>Krštenje / veridba</option><option>Drugi događaj</option></select></div>
+      <div class="field"><label for="date">Datum i lokacija</label><input id="date" name="date" placeholder="Npr. 20. jun, Beograd"/></div>
+      <div class="field"><label for="message">Vaša ideja</label><textarea id="message" name="message" placeholder="Opišite nam kakvu dekoraciju zamišljate..."></textarea></div>
+      <button class="btn" type="submit">Pošalji upit <span>↗</span></button>
+    </form>
+  </section>
+</BaseLayout>
+<script>
+  const form = document.querySelector('#contact-form');
+  const note = document.querySelector('#form-note');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = encodeURIComponent('Upit za dekoraciju - ' + (data.get('event') || 'događaj'));
+    const body = encodeURIComponent(
+      `Ime: ${data.get('name')}\\nE-mail: ${data.get('email')}\\nTelefon: ${data.get('phone')}\\nDogađaj: ${data.get('event')}\\nDatum/lokacija: ${data.get('date')}\\n\\nPoruka:\\n${data.get('message')}`
+    );
+    window.location.href = `mailto:info@cvetnitrenuci.rs?subject=${subject}&body=${body}`;
+    if (note) note.textContent = 'Otvara se vaš e-mail program sa pripremljenim upitom. Zamenite demo adresu svojom adresom.';
+  });
+</script>

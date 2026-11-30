@@ -1,0 +1,99 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const packages = [
+  {
+    name: "Osnovni",
+    intro: "Lep i pažljivo osmišljen ambijent za manje proslave i one koji vole jednostavnu eleganciju.",
+    features: [
+      "Kratke konsultacije i dogovor o stilu",
+      "Predlog palete boja i dekorativnog koncepta",
+      "Cvetni detalji za centralnu zonu proslave",
+      "Postavka dogovorenih dekorativnih elemenata",
+    ],
+  },
+  {
+    name: "Standard",
+    intro: "Usklađena dekoracija glavnih zona koja prostoru daje prepoznatljiv, svečan izgled.",
+    featured: true,
+    features: [
+      "Sve iz Osnovnog paketa",
+      "Dekoracija glavnog stola i odabranih gostinskih stolova",
+      "Bogatiji cvetni aranžmani i pažljivo uklopljeni detalji",
+      "Dekorativna pozadina za fotografisanje",
+      "Dostava i postavka na lokaciji prema dogovoru",
+    ],
+  },
+  {
+    name: "Premium",
+    intro: "Kompletna scenografija za proslavu u kojoj se svaki kutak uklapa u vašu priču.",
+    features: [
+      "Sve iz Standard paketa",
+      "Koncept dekoracije za ceo prostor i više zona događaja",
+      "Personalizovani detalji i prošireni cvetni aranžmani",
+      "Uređenje ulaza, ceremonije ili dodatne foto-zone",
+      "Koordinacija postavke i završno stilizovanje prostora",
+    ],
+  },
+];
+---
+
+<BaseLayout title="Paketi | SweetDecor" description="Izaberite paket dekoracije za svoju proslavu: Osnovni, Standard ili Premium. Cena na upit.">
+  <section class="page-hero" data-aos="fade-up">
+    <div class="container">
+      <span class="eyebrow">Dekoracija po vašoj meri</span>
+      <h1>Pronađite svoj<br/><em style="color:var(--rose-dark)">paket.</em></h1>
+      <p>Tri polazne ideje, bezbroj načina da ih prilagodimo vašem događaju, prostoru i željama.</p>
+    </div>
+  </section>
+
+  <section class="container packages-section" aria-label="Paketi dekoracije">
+    <div class="package-grid">
+      {packages.map((item, index) => (
+        <article class:list={["package-card", { "package-featured": item.featured }]} data-aos="fade-up" data-aos-delay={index * 120}>
+          {item.featured && <span class="package-badge">Najčešći izbor</span>}
+          <div class="package-topline">Paket 0{index + 1}</div>
+          <h2>{item.name}</h2>
+          <p class="package-intro">{item.intro}</p>
+          <div class="package-price"><span>Cena</span><strong>Na upit</strong></div>
+          <div class="package-divider"></div>
+          <p class="package-includes">Paket obuhvata</p>
+          <ul>
+            {item.features.map((feature) => <li>{feature}</li>)}
+          </ul>
+          <a class="btn package-cta" href="/kontakt">Zatražite ponudu <span>↗</span></a>
+        </article>
+      ))}
+    </div>
+    <p class="package-note">Svaka proslava je drugačija. Konačna ponuda zavisi od vrste događaja, broja dekorisanih zona, izbora cveća i lokacije.</p>
+  </section>
+
+  <section class="quote-band" data-aos="fade-up">
+    <span class="eyebrow">Imate posebnu zamisao?</span>
+    <blockquote>Recite nam šta slavite, a mi ćemo predložiti dekoraciju koja odgovara baš vašem danu.</blockquote>
+    <a class="btn" href="/kontakt">Razgovarajmo o vašoj ideji <span>↗</span></a>
+  </section>
+</BaseLayout>
+
+<style>
+  .packages-section { padding: 72px 0 90px; }
+  .package-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:20px; }
+  .package-card { position:relative; display:flex; flex-direction:column; padding:34px 30px 30px; border:1px solid var(--line); background:var(--paper); }
+  .package-featured { border-color:var(--rose); box-shadow:0 18px 55px #30251a10; }
+  .package-badge { position:absolute; top:0; right:24px; padding:9px 12px; background:var(--rose-dark); color:white; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; }
+  .package-topline { color:var(--rose-dark); font-size:.67rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+  .package-card h2 { margin:12px 0 10px; font-size:2.2rem; }
+  .package-intro { min-height:82px; margin:0; font-size:.88rem; }
+  .package-price { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:20px 0 22px; }
+  .package-price span { color:var(--muted); font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; }
+  .package-price strong { font-family:var(--serif); font-size:1.55rem; font-weight:500; }
+  .package-divider { height:1px; background:var(--line); }
+  .package-includes { margin:21px 0 13px; color:var(--ink); font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .package-card ul { display:grid; gap:12px; margin:0 0 28px; padding:0; list-style:none; }
+  .package-card li { position:relative; padding-left:22px; color:var(--muted); font-size:.83rem; line-height:1.6; }
+  .package-card li::before { content:"✳"; position:absolute; left:0; top:1px; color:var(--rose-dark); font-size:.8rem; }
+  .package-cta { width:100%; margin-top:auto; }
+  .package-note { max-width:720px; margin:25px auto 0; text-align:center; font-size:.8rem; }
+  @media(max-width:900px) { .package-grid { grid-template-columns:1fr 1fr; } .package-card:last-child { grid-column:1 / -1; } }
+  @media(max-width:600px) { .packages-section { padding:48px 0 65px; } .package-grid { grid-template-columns:1fr; gap:14px; } .package-card:last-child { grid-column:auto; } .package-card { padding:29px 23px 24px; } .package-intro { min-height:0; } }
+</style>

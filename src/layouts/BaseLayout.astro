@@ -1,0 +1,37 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+const { title = "Cvetni trenuci | Dekoracija događaja", description = "Dekoracija svadbi, rođendana i posebnih događaja." } = Astro.props;
+---
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbf8f3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <Footer />
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+    <script>
+      window.addEventListener("load", () => {
+        const aos = (window as Window & { AOS?: { init: (options: Record<string, unknown>) => void } }).AOS;
+        if (!aos) return;
+        aos.init({
+          duration: 850,
+          easing: "ease-out-cubic",
+          once: true,
+          offset: 70,
+          disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        });
+      });
+    </script>
+  </body>
+</html>

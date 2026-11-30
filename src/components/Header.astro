@@ -1,0 +1,32 @@
+---
+const current = Astro.url.pathname;
+const links = [
+  { href: "/", label: "Početna" },
+  { href: "/usluge", label: "Usluge" },
+  { href: "/paketi", label: "Paketi" },
+  { href: "/galerija", label: "Galerija" },
+  { href: "/kontakt", label: "Kontakt" }
+];
+---
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/" aria-label="Sweet decor - početna">
+      <span class="brand-mark">sd.</span>
+      <span class="brand-name">SweetDecor<small>dekoracija događaja</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Otvori meni" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Glavna navigacija">
+      {links.map(link => <a href={link.href} class:list={{ active: current === link.href }}>{link.label}</a>)}
+      <a class="nav-cta" href="/kontakt">Zakažite konsultacije</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.nav-links');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '×' : '☰';
+  });
+</script>
