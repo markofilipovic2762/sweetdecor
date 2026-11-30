@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+const baseUrl = import.meta.env.BASE_URL;
 
 const packages = [
   {
@@ -61,7 +62,7 @@ const packages = [
           <ul>
             {item.features.map((feature) => <li>{feature}</li>)}
           </ul>
-          <a class="btn package-cta" href="/kontakt">Zatražite ponudu <span>↗</span></a>
+          <a class="btn package-cta" href={`${baseUrl}kontakt/`}>Zatražite ponudu <span>↗</span></a>
         </article>
       ))}
     </div>
@@ -71,7 +72,7 @@ const packages = [
   <section class="quote-band" data-aos="fade-up">
     <span class="eyebrow">Imate posebnu zamisao?</span>
     <blockquote>Recite nam šta slavite, a mi ćemo predložiti dekoraciju koja odgovara baš vašem danu.</blockquote>
-    <a class="btn" href="/kontakt">Razgovarajmo o vašoj ideji <span>↗</span></a>
+    <a class="btn" href={`${baseUrl}kontakt/`}>Razgovarajmo o vašoj ideji <span>↗</span></a>
   </section>
 </BaseLayout>
 

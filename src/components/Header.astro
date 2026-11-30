@@ -1,23 +1,27 @@
 ---
-const current = Astro.url.pathname;
+const baseUrl = import.meta.env.BASE_URL;
+const pathname = Astro.url.pathname.startsWith(baseUrl)
+  ? `/${Astro.url.pathname.slice(baseUrl.length).replace(/\/+$/, "")}`
+  : Astro.url.pathname;
+const current = pathname || "/";
 const links = [
-  { href: "/", label: "Početna" },
-  { href: "/usluge", label: "Usluge" },
-  { href: "/paketi", label: "Paketi" },
-  { href: "/galerija", label: "Galerija" },
-  { href: "/kontakt", label: "Kontakt" }
+  { href: baseUrl, route: "/", label: "Početna" },
+  { href: `${baseUrl}usluge/`, route: "/usluge", label: "Usluge" },
+  { href: `${baseUrl}paketi/`, route: "/paketi", label: "Paketi" },
+  { href: `${baseUrl}galerija/`, route: "/galerija", label: "Galerija" },
+  { href: `${baseUrl}kontakt/`, route: "/kontakt", label: "Kontakt" }
 ];
 ---
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href="/" aria-label="Sweet decor - početna">
+    <a class="brand" href={baseUrl} aria-label="Sweet decor - početna">
       <span class="brand-mark">sd.</span>
       <span class="brand-name">SweetDecor<small>dekoracija događaja</small></span>
     </a>
     <button class="menu-toggle" aria-label="Otvori meni" aria-expanded="false">☰</button>
     <nav class="nav-links" aria-label="Glavna navigacija">
-      {links.map(link => <a href={link.href} class:list={{ active: current === link.href }}>{link.label}</a>)}
-      <a class="nav-cta" href="/kontakt">Zakažite konsultacije</a>
+      {links.map(link => <a href={link.href} class:list={{ active: current === link.route }}>{link.label}</a>)}
+      <a class="nav-cta" href={`${baseUrl}kontakt/`}>Zakažite konsultacije</a>
     </nav>
   </div>
 </header>

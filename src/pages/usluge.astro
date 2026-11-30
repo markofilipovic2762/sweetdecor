@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+const baseUrl = import.meta.env.BASE_URL;
 const services = [
   ["Svadbena dekoracija","Dekoracija ceremonije, ulaza, mladenačkog stola, gostinskih stolova i prostora za fotografisanje. Koncept usklađujemo sa vašim stilom, lokacijom i željenom atmosferom."],
   ["Rođendani i tematske proslave","Personalizovane postavke za dečije i odrasle rođendane, od elegantnih i svedenih do razigranih tematskih dekoracija."],
@@ -13,5 +14,5 @@ const services = [
   <section class="container service-list">
     {services.map((s,i)=><article class="service-row" data-aos="fade-up" data-aos-delay={Math.min(i * 70, 280)}><div class="service-index">0{i+1}</div><h3>{s[0]}</h3><p>{s[1]}</p></article>)}
   </section>
-  <section class="quote-band" data-aos="fade-up"><span class="eyebrow">Kako počinjemo?</span><blockquote>Jedan razgovor. Nekoliko inspiracija. I plan koji je samo Vaš.</blockquote><a class="btn" href="/kontakt">Zatražite ponudu <span>↗</span></a></section>
+  <section class="quote-band" data-aos="fade-up"><span class="eyebrow">Kako počinjemo?</span><blockquote>Jedan razgovor. Nekoliko inspiracija. I plan koji je samo Vaš.</blockquote><a class="btn" href={`${baseUrl}kontakt/`}>Zatražite ponudu <span>↗</span></a></section>
 </BaseLayout>

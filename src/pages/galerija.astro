@@ -1,24 +1,25 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
+const baseUrl = import.meta.env.BASE_URL;
 // Fotografije dodajte u public/images/gallery/ i navedite ih u ovom nizu.
 const photos = [
-  { src: "/images/gallery/1.jpg", alt: "Romantična svadbena dekoracija", title: "Svadbena dekoracija" },
-  { src: "/images/gallery/svadbenisto.jpg", alt: "Dekoracija svadbenog stola", title: "Svečana trpeza" },
-  { src: "/images/gallery/cvetniaranzman.jpg", alt: "Cvetni aranžman", title: "Cvetni aranžmani" },
-  { src: "/images/gallery/4.jpg", alt: "Dekoracija rođendanske proslave", title: "Rođendanska dekoracija" },
-  { src: "/images/gallery/5.jpg", alt: "Dekoracija krštenja", title: "Posebni trenuci" },
-  { src: "/images/gallery/6.jpg", alt: "Dekoracija prostora za venčanje", title: "Dekoracija prostora" },
-  { src: "/images/gallery/7.jpg", alt: "Tematska dekoracija rođendana", title: "Tematske proslave" },
-  { src: "/images/gallery/8.jpg", alt: "Detalj cvetne dekoracije", title: "Pažljivo odabrani detalji" },
-  { src: "/images/gallery/9.jpg", alt: "Elegantna dekoracija svadbenog stola", title: "Elegantni ambijent" },
-    { src: "/images/gallery/10.jpg", alt: "", title: "" },
-    { src: "/images/gallery/11.jpg", alt: "", title: "" },
-    { src: "/images/gallery/12.jpg", alt: "", title: "" },
-    { src: "/images/gallery/13.jpg", alt: "", title: "" },
-    { src: "/images/gallery/14.jpg", alt: "", title: "" },
-    { src: "/images/gallery/15.jpg", alt: "", title: "" },
-    { src: "/images/gallery/16.jpg", alt: "", title: "" },
+  { src: `${baseUrl}images/gallery/1.jpg`, alt: "Romantična svadbena dekoracija", title: "Svadbena dekoracija" },
+  { src: `${baseUrl}images/gallery/svadbenisto.jpg`, alt: "Dekoracija svadbenog stola", title: "Svečana trpeza" },
+  { src: `${baseUrl}images/gallery/cvetniaranzman.jpg`, alt: "Cvetni aranžman", title: "Cvetni aranžmani" },
+  { src: `${baseUrl}images/gallery/4.jpg`, alt: "Dekoracija rođendanske proslave", title: "Rođendanska dekoracija" },
+  { src: `${baseUrl}images/gallery/5.jpg`, alt: "Dekoracija krštenja", title: "Posebni trenuci" },
+  { src: `${baseUrl}images/gallery/6.jpg`, alt: "Dekoracija prostora za venčanje", title: "Dekoracija prostora" },
+  { src: `${baseUrl}images/gallery/7.jpg`, alt: "Tematska dekoracija rođendana", title: "Tematske proslave" },
+  { src: `${baseUrl}images/gallery/8.jpg`, alt: "Detalj cvetne dekoracije", title: "Pažljivo odabrani detalji" },
+  { src: `${baseUrl}images/gallery/9.jpg`, alt: "Elegantna dekoracija svadbenog stola", title: "Elegantni ambijent" },
+  { src: `${baseUrl}images/gallery/10.jpg`, alt: "", title: "" },
+  { src: `${baseUrl}images/gallery/11.jpg`, alt: "", title: "" },
+  { src: `${baseUrl}images/gallery/12.jpg`, alt: "", title: "" },
+  { src: `${baseUrl}images/gallery/13.jpg`, alt: "", title: "" },
+  { src: `${baseUrl}images/gallery/14.jpg`, alt: "", title: "" },
+  { src: `${baseUrl}images/gallery/15.jpg`, alt: "", title: "" },
+  { src: `${baseUrl}images/gallery/16.jpg`, alt: "", title: "" },
 ];
 ---
 <BaseLayout title="Galerija | SweetDecor" description="Pogledajte fotografije dekoracija svadbi, rođendana i posebnih događaja.">
@@ -58,7 +59,7 @@ const photos = [
   <section class="quote-band" data-aos="fade-up">
     <span class="eyebrow">Sviđa Vam se neki stil?</span>
     <blockquote>Pošaljite nam inspiraciju — zajedno ćemo je prilagoditi vašem prostoru.</blockquote>
-    <a class="btn" href="/kontakt">Ispričajte nam ideju <span>↗</span></a>
+    <a class="btn" href={`${baseUrl}kontakt/`}>Ispričajte nam ideju <span>↗</span></a>
   </section>
 </BaseLayout>
 

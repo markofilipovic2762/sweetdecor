@@ -1,15 +1,18 @@
+---
+const baseUrl = import.meta.env.BASE_URL;
+---
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="/">
+        <a class="brand" href={baseUrl}>
           <span class="brand-mark">sd.</span>
           <span class="brand-name">SweetDecor<small style="color:#b9b3a9">dekoracija događaja</small></span>
         </a>
         <p>Pažljivo osmišljena dekoracija za trenutke koje želite da pamtite zauvek.</p>
       </div>
       <div class="footer-links">
-        <a href="/">Početna</a><a href="/usluge">Usluge</a><a href="/paketi">Paketi</a><a href="/galerija">Galerija</a><a href="/kontakt">Kontakt</a>
+        <a href={baseUrl}>Početna</a><a href={`${baseUrl}usluge/`}>Usluge</a><a href={`${baseUrl}paketi/`}>Paketi</a><a href={`${baseUrl}galerija/`}>Galerija</a><a href={`${baseUrl}kontakt/`}>Kontakt</a>
       </div>
     </div>
     <div class="footer-bottom"><span>© {new Date().getFullYear()} Sweet decor. Sva prava zadržana.</span><span>Sa pažnjom, od prve ideje do poslednjeg detalja.</span></div>
